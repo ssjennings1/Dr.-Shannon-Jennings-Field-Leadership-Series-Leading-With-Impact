@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Leading With Impact | Power Base Framework</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #F4741E;
+    --orange-dark: #C95A10;
+    --steel: #1C2A3A;
+    --steel-light: #243547;
+    --slate: #2E4057;
+    --gold: #E8B84B;
+    --white: #F5F5F0;
+    --gray: #8A9BAD;
+    --danger: #C0392B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--steel);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 3rem 2rem;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0d1a26 0%, #1C2A3A 50%, #243547 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(244,116,30,0.04) 60px, rgba(244,116,30,0.04) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(244,116,30,0.04) 60px, rgba(244,116,30,0.04) 61px);
+  }
+
+  .hero-badge {
+    background: var(--orange);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h1 span { color: var(--orange); }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--gray);
+    margin-top: 1.5rem;
+    max-width: 600px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tagline {
+    margin-top: 2rem;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+
+  .scroll-cta {
+    margin-top: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--orange);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+    animation: bounce 2s infinite;
+  }
+
+  .scroll-cta svg { width: 20px; height: 20px; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ---- TOOLBOX INTRO ---- */
+  .section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1rem;
+  }
+
+  .section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .section h2 span { color: var(--orange); }
+
+  .lead-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #b0c0cf;
+    max-width: 700px;
+    margin-bottom: 2rem;
+  }
+
+  .highlight-box {
+    border-left: 4px solid var(--orange);
+    background: rgba(244,116,30,0.08);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 6px 6px 0;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--white);
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+
+  /* ---- DIVIDER ---- */
+  .full-divider {
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+    opacity: 0.4;
+  }
+
+  /* ---- POWER CARDS ---- */
+  .power-section {
+    background: #111e2a;
+    padding: 6rem 2rem;
+  }
+
+  .power-inner { max-width: 1200px; margin: 0 auto; }
+
+  .power-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 4rem;
+  }
+
+  .power-group-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+
+  .position-label { background: rgba(192,57,43,0.25); color: #e07070; }
+  .personal-label { background: rgba(232,184,75,0.2); color: var(--gold); }
+
+  .power-card {
+    background: var(--steel-light);
+    border-radius: 10px;
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .power-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .power-card.position::before { background: var(--danger); }
+  .power-card.personal::before { background: var(--gold); }
+
+  .power-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(244,116,30,0.3);
+  }
+
+  .power-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .power-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .power-icon.pos { background: rgba(192,57,43,0.2); }
+  .power-icon.per { background: rgba(232,184,75,0.15); }
+
+  .power-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    flex: 1;
+  }
+
+  .power-type-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  .tag-pos { background: rgba(192,57,43,0.3); color: #e07070; }
+  .tag-per { background: rgba(232,184,75,0.2); color: var(--gold); }
+
+  .power-desc {
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+
+  .power-example {
+    font-size: 0.83rem;
+    color: #8da0b0;
+    font-style: italic;
+    border-left: 2px solid rgba(255,255,255,0.1);
+    padding-left: 0.75rem;
+  }
+
+  .power-warning {
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+    color: #e07070;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  /* ---- CHAIN OF EFFECT ---- */
+  .chain-section {
+    background: linear-gradient(160deg, #1a2d40 0%, #1C2A3A 100%);
+    padding: 6rem 2rem;
+  }
+
+  .chain-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+
+  .chain-steps {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin-top: 3rem;
+  }
+
+  .chain-step {
+    background: var(--steel-light);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    text-align: left;
+    transition: transform 0.2s;
+  }
+
+  .chain-step:hover { transform: scale(1.02); }
+
+  .chain-step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: rgba(244,116,30,0.15);
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    line-height: 1;
+  }
+
+  .chain-step-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--orange);
+    margin-bottom: 0.4rem;
+  }
+
+  .chain-step-desc {
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  .chain-arrow {
+    color: var(--orange);
+    font-size: 1.5rem;
+    margin: 0.5rem 0;
+    opacity: 0.6;
+  }
+
+  /* ---- DIAGNOSTIC ---- */
+  .diag-section {
+    background: #0d1a26;
+    padding: 6rem 2rem;
+  }
+
+  .diag-inner { max-width: 1100px; margin: 0 auto; }
+
+  .diag-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .diag-card {
+    background: var(--steel-light);
+    border-radius: 10px;
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .diag-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--orange);
+  }
+
+  .diag-card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .diag-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .diag-card-text {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  .diag-card-text strong { color: var(--gold); }
+
+  /* ---- DIRECTIVE BANNER ---- */
+  .directive {
+    background: linear-gradient(135deg, var(--orange-dark), var(--orange));
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .directive h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .directive p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.85);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: #0a1520;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+
+  footer span { color: var(--orange); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    .power-split { grid-template-columns: 1fr; }
+    .diag-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Dr. Shannon Jennings &mdash; Field Leadership Series</div>
+  <h1>Leading<br/>With <span>Impact</span></h1>
+  <p class="hero-sub">A Power Base Framework for Skilled Trade Leaders who are done managing from the title and ready to lead from the front.</p>
+  <div class="hero-tagline">"A leader's effectiveness is determined not by the weight of their title,<br/>but by the specific type of power they choose to use in the moment."</div>
+  <div class="scroll-cta">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll to build your toolbox
+  </div>
+</section>
+
+<!-- BIG IDEA -->
+<section style="background:#131f2d; padding:6rem 2rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">The Big Idea</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,5vw,4rem); line-height:1; color:var(--white); margin-bottom:1.5rem;">Leadership is <span style="color:var(--orange);">Influence,</span><br/>Not Just Authority</h2>
+    <p class="lead-text">On a project with a hard deadline and a lean crew, the difference between a job that runs like a clock and one that falls apart usually comes down to how the person in charge handles power. Many foremen mistake their title for their leadership — assuming the name on their hard hat is enough to get a crew to move iron.</p>
+    <p class="lead-text">Real leadership is the <strong style="color:var(--white);">grease in the gears</strong> — the ability to move a team toward a goal through influence, not just an HR designation.</p>
+    <div class="highlight-box">⚙️ &nbsp;Think of power as a toolbox. If you try to use a pipe wrench when you need a precision driver, you're going to strip the bolt. Choosing the right form of influence is what separates a <em>site lead</em> from a <em>site boss.</em></div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- POWER CARDS -->
+<section class="power-section">
+  <div class="power-inner">
+    <div class="section-label">The Six Bases of Power</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,5vw,4rem); line-height:1; color:var(--white); margin-bottom:0.5rem;">Your Leadership <span style="color:var(--orange);">Toolbox</span></h2>
+    <p class="lead-text">Using the wrong form of power for the situation can damage crew morale, stop the flow of information, and compromise site safety.</p>
+
+    <div class="power-split">
+
+      <!-- POSITION-BASED -->
+      <div>
+        <div class="power-group-label position-label">⚠️ &nbsp;Position-Based Power &mdash; Granted by the company</div>
+
+        <div class="power-card position">
+          <div class="power-card-top">
+            <div class="power-icon pos">🏆</div>
+            <div>
+              <div class="power-name">Reward Power</div>
+            </div>
+            <span class="power-type-tag tag-pos">Position</span>
+          </div>
+          <div class="power-desc">Influence through bonuses, preferred assignments, or recognition.</div>
+          <div class="power-example">Assigning the best shifts to your highest performers.</div>
+          <div class="power-warning">⚠️ Over-reliance leads to workers cutting corners just to chase the bonus.</div>
+        </div>
+
+        <div class="power-card position">
+          <div class="power-card-top">
+            <div class="power-icon pos">🚫</div>
+            <div>
+              <div class="power-name">Coercive Power</div>
+            </div>
+            <span class="power-type-tag tag-pos">Position</span>
+          </div>
+          <div class="power-desc">Influence based on the fear of discipline or punishment.</div>
+          <div class="power-example">Issuing write-ups or reassigning someone to "grunt work."</div>
+          <div class="power-warning">⚠️ Kills commitment and shuts down safety reporting. Use sparingly.</div>
+        </div>
+
+        <div class="power-card position">
+          <div class="power-card-top">
+            <div class="power-icon pos">🪪</div>
+            <div>
+              <div class="power-name">Legitimate Power</div>
+            </div>
+            <span class="power-type-tag tag-pos">Position</span>
+          </div>
+          <div class="power-desc">Authority derived solely from a formal title or rank.</div>
+          <div class="power-example">Giving a direct order because "I'm the foreman."</div>
+          <div class="power-warning">⚠️ Field studies show this often leads to compliance without commitment.</div>
+        </div>
+      </div>
+
+      <!-- PERSONAL-BASED -->
+      <div>
+        <div class="power-group-label personal-label">⭐ &nbsp;Personal Power &mdash; Earned from the crew</div>
+
+        <div class="power-card personal">
+          <div class="power-card-top">
+            <div class="power-icon per">🔧</div>
+            <div>
+              <div class="power-name">Expert Power</div>
+            </div>
+            <span class="power-type-tag tag-per">Personal</span>
+          </div>
+          <div class="power-desc">Influence based on specialized skills or superior trade knowledge.</div>
+          <div class="power-example">The veteran lead everyone calls when the new equipment breaks down.</div>
+        </div>
+
+        <div class="power-card personal">
+          <div class="power-card-top">
+            <div class="power-icon per">🤝</div>
+            <div>
+              <div class="power-name">Referent Power</div>
+            </div>
+            <span class="power-type-tag tag-per">Personal</span>
+          </div>
+          <div class="power-desc">Power built on respect, loyalty, and the crew wanting to follow you.</div>
+          <div class="power-example">A manager who leads by example — the crew <em>wants</em> to do a good job.</div>
+        </div>
+
+        <div class="power-card personal">
+          <div class="power-card-top">
+            <div class="power-icon per">📋</div>
+            <div>
+              <div class="power-name">Informational Power</div>
+            </div>
+            <span class="power-type-tag tag-per">Personal</span>
+          </div>
+          <div class="power-desc">Control over data, bids, schedules, and the backstory behind decisions.</div>
+          <div class="power-example">Knowing the real reasons behind a sudden shift in the master schedule.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- CHAIN OF EFFECT -->
+<section class="chain-section">
+  <div class="chain-inner">
+    <div class="section-label" style="text-align:center;">The Effectiveness Bridge</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,5vw,4rem); line-height:1; color:var(--white); margin-bottom:0.5rem; text-align:center;">Climate, Culture &amp; <span style="color:var(--orange);">Synergy</span></h2>
+    <p style="font-size:1rem; color:var(--gray); line-height:1.7; max-width:600px; margin:0 auto 1rem;">Your Emotional Intelligence is the foundation for the site climate — the bridge that connects your leadership to final project results.</p>
+
+    <div class="chain-steps">
+
+      <div class="chain-step">
+        <div class="chain-step-num">01</div>
+        <div class="chain-step-title">Leader EI &amp; Personal Power</div>
+        <div class="chain-step-desc">Stay composed under pressure. Lead with expertise. Earn respect rather than demanding it.</div>
+      </div>
+
+      <div class="chain-arrow">↓</div>
+
+      <div class="chain-step">
+        <div class="chain-step-num">02</div>
+        <div class="chain-step-title">Positive Work Climate</div>
+        <div class="chain-step-desc">Workers feel safe to speak up, report errors, and ask for help before a small mistake becomes a million-dollar rework.</div>
+      </div>
+
+      <div class="chain-arrow">↓</div>
+
+      <div class="chain-step">
+        <div class="chain-step-num">03</div>
+        <div class="chain-step-title">Creative Synergy</div>
+        <div class="chain-step-desc">Once trust is high, the crew starts solving complex problems together instead of waiting for orders. They combine skills to beat the schedule.</div>
+      </div>
+
+      <div class="chain-arrow">↓</div>
+
+      <div class="chain-step" style="border-color:var(--orange); border-width:2px;">
+        <div class="chain-step-num">04</div>
+        <div class="chain-step-title" style="color:var(--gold);">Team Effectiveness</div>
+        <div class="chain-step-desc">Projects are completed faster, with fewer injuries, and with a higher quality of craft.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- DIAGNOSTIC -->
+<section class="diag-section">
+  <div class="diag-inner">
+    <div class="section-label">Field Diagnostic</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,5vw,4rem); line-height:1; color:var(--white); margin-bottom:0.5rem;">Hard Look <span style="color:var(--orange);">in the Mirror</span></h2>
+    <p class="lead-text">Self-awareness isn't a "soft skill" — it's a tactical advantage. Improving site performance starts here.</p>
+
+    <div class="diag-grid">
+      <div class="diag-card">
+        <div class="diag-card-icon">🧑‍🔧</div>
+        <div class="diag-card-title">The Junior Check</div>
+        <div class="diag-card-text">How much of my influence with newer apprentices is based on them respecting my skill (<strong>Expert</strong>) versus them fearing I'll run them off the site (<strong>Coercive</strong>)?<br/><br/>Am I teaching them how to be masters of the craft — or just threatening them into compliance?</div>
+      </div>
+      <div class="diag-card">
+        <div class="diag-card-icon">👷</div>
+        <div class="diag-card-title">The Peer Check</div>
+        <div class="diag-card-text">Do my fellow foremen follow my lead because they respect how I handle pressure (<strong>Referent</strong>) — or because I hoard the blueprints and schedules they need (<strong>Informational</strong>)?<br/><br/>If you're hoarding info to stay relevant, you aren't leading — you're a bottleneck.</div>
+      </div>
+      <div class="diag-card">
+        <div class="diag-card-icon">🏗️</div>
+        <div class="diag-card-title">The Manager Check</div>
+        <div class="diag-card-text">In trailer meetings with the supers, am I showing value through my specialized field knowledge (<strong>Expert</strong>) — or am I just leaning on my title and years in the union (<strong>Legitimate</strong>)?<br/><br/>Your knowledge is your real currency.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTIVE BANNER -->
+<section class="directive">
+  <h2>Your Directive This Month</h2>
+  <p>Identify <strong>two power bases</strong> you want to build over the next 30 days. Write them down. Put them on the dashboard of your truck. Then go to work.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 &nbsp;<span>Dr. Shannon Jennings</span> &nbsp;|&nbsp; Leading With Impact: Power Base Framework for Skilled Trade Leaders</p>
+</footer>
+
+</body>
+</html>
